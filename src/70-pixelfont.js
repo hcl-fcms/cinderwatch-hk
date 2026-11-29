@@ -128,7 +128,8 @@ const PX = (() => {
   const UNKNOWN = parse(UNKNOWN_SRC);
 
   function measure(str) {
-    str = String(str);
+    str = hkText(str);
+    if (/[\u3000-\uffff]/.test(str)) return Array.from(str).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 8 : (glyphs.get(ch) || UNKNOWN).w + GAP), 0);
     let w = 0, n = 0;
     for (const ch of str) { w += (glyphs.get(ch) || UNKNOWN).w + GAP; n++; }
     return n ? w - GAP : 0;
@@ -180,10 +181,23 @@ const PX = (() => {
   const NOOPT = {};
 
   function text(ctx, str, x, y, s, color, opts) {
-    str = String(str);
+    str = hkText(str);
     if (!str.length) return 0;
     s = Math.max(1, Math.round(s || 1));
     const op = opts || NOOPT;
+    if (/[　-￿]/.test(str)) {
+      const width = measure(str) * s;
+      const dx = op.align === 'c' ? x - width / 2 : op.align === 'r' ? x - width : x;
+      ctx.save();
+      ctx.font = `600 ${8 * s}px 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif`;
+      ctx.textBaseline = 'top';
+      ctx.globalAlpha *= op.alpha === undefined ? 1 : op.alpha;
+      ctx.fillStyle = color || '#ffffff';
+      if (op.outline) { ctx.strokeStyle = op.outline; ctx.lineWidth = s; ctx.strokeText(str, dx, y, width); }
+      ctx.fillText(str, dx, y, width);
+      ctx.restore();
+      return width;
+    }
     const e = run(str, color || '#ffffff', op.shadow || '', op.outline || '');
     const wpx = e.w * s;
     let dx = x;

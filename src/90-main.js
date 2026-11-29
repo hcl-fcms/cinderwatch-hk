@@ -175,6 +175,22 @@ function boot() {
   if (HASH.ff) { const n = Math.round(+HASH.ff * 30); for (let i = 0; i < n; i++) step(1 / 30); CAM.sx = CAM.fx; CAM.sz = CAM.fz; R.fade = 1; }
   if (HASH.phase) setPhase(HASH.phase);
   if (HASH.cam) { const c = HASH.cam.split(',').map(Number); window.__cw.lock = c; }
+  const help = document.getElementById('help'), panel = document.getElementById('edition'), close = document.getElementById('close-help');
+  let wasPaused = false;
+  help.addEventListener('pointerdown', e => e.stopPropagation());
+  panel.addEventListener('pointerdown', e => e.stopPropagation());
+  help.addEventListener('click', () => { wasPaused = G.paused; G.paused = true; panel.hidden = false; close.focus(); });
+  const closeHelp = () => { panel.hidden = true; G.paused = wasPaused; help.focus(); };
+  close.addEventListener('click', closeHelp);
+  panel.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'Escape') closeHelp();
+    if (e.key === 'Tab') {
+      const items = panel.querySelectorAll('a, button');
+      if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === items[items.length - 1]) { e.preventDefault(); items[0].focus(); }
+    }
+  });
   const ld = document.getElementById('load'); if (ld) ld.remove();
   if (HASH.manual) return;
   _last = performance.now();
@@ -182,6 +198,6 @@ function boot() {
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = 'Cinderwatch could not start.<br><small>It needs a browser with WebGL 2 turned on.</small>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = '烽火守城未能啟動。<br><small>請使用支援 WebGL 2 的瀏覽器。</small>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));

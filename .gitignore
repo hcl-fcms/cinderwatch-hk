@@ -3,3 +3,8 @@ tools/shots/
 *.video.mp4
 *.wav
 clips/
+
+.env
+.env.*
+node_modules/
+*.pem

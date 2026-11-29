@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant-HK">
 <head>
 <meta charset="utf-8">
-<title>Cinderwatch</title>
-<meta name="description" content="Cinderwatch: a self-playing 3D isometric tower defense in a single HTML file.">
+<title>烽火守城｜樂 Sir 版</title>
+<meta name="description" content="樂 Sir 的繁體中文 3D 塔防：自動示範，隨時接管。改編自 Cinderwatch。">
 <meta id="vp" name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#020308">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Cinderwatch">
+<meta name="apple-mobile-web-app-title" content="烽火守城">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23090b11'/%3E%3Cpath d='M7 2h2v2h1v2h1v2h1v3h-1v2H9v1H7v-1H5v-2H4V8h1V6h1V4h1z' fill='%23ff8a3c'/%3E%3Cpath d='M7 7h2v2h1v2H9v1H7v-1H6V9h1z' fill='%23ffe2a0'/%3E%3C/svg%3E">
 <style>
@@ -21,13 +21,24 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#e8b04a;font:600 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;pointer-events:none}
 #load small{color:#a79e8a;font-weight:400;font-size:13px;letter-spacing:.02em}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#edition{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 64px));max-height:80dvh;overflow:auto;background:#10131bf5;color:#eee2ce;border:1px solid #d6a75a;padding:24px;font:16px/1.8 'Noto Sans CJK TC','PingFang TC',sans-serif;z-index:5;box-shadow:0 20px 80px #000b;touch-action:pan-y}
+#edition h1{font-size:26px;line-height:1.3;color:#f6ca7d;margin:0 0 6px}#edition p{margin:8px 0}#edition button{font:inherit;cursor:pointer;background:#e8b04a;color:#17130a;border:0;padding:10px 20px;margin-top:12px;min-height:44px}#edition small{color:#bfb39e}#edition a{color:#f6ca7d}#help{position:fixed;bottom:70px;left:12px;z-index:4;background:#10131bd9;color:#e8b04a;border:1px solid #806640;padding:8px 12px;font:14px sans-serif;min-height:44px;cursor:pointer}@media(max-width:600px){#help{bottom:86px;font-size:12px;padding:6px 10px}}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="hud"></canvas>
 <div id="safe"></div>
-<div id="load">Cinderwatch<br><small>Lighting the beacon</small></div>
+<div id="load">烽火守城｜樂 Sir 版<br><small>正在點亮烽火</small></div>
+<button id="help" type="button" aria-haspopup="dialog">樂 Sir 版 · 說明</button>
+<section id="edition" role="dialog" aria-modal="true" aria-labelledby="edition-title" hidden>
+<h1 id="edition-title">烽火守城</h1><small>樂 Sir 版 · CINDERWATCH HK</small>
+<p>先看自動指揮守城，再由你接管戰場。</p>
+<p>點選空地建塔，點選防禦塔升級或出售。<br>按 C 接管／交回自動，P 暫停，Tab 切換速度。<br>拖曳移動視角；滾輪或雙指縮放。</p>
+<p>四種防禦塔、五片土地，每五波迎戰首領。</p>
+<small>改編自 <a href="https://github.com/kevintngo/cinderwatch" target="_blank" rel="noopener">kevintngo / Cinderwatch</a>，原作及 Three.js 均採用 MIT 授權。主要介面繁體中文；部分怪物提示保留英文。</small><br>
+<button id="close-help" type="button">返回戰場</button>
+</section>
 <script>/*__THREE__*/</script>
 <script>/*__GAME__*/</script>
 </body>

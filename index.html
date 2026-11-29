@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-Hant-HK">
 <head>
 <meta charset="utf-8">
-<title>Cinderwatch</title>
-<meta name="description" content="Cinderwatch: a self-playing 3D isometric tower defense in a single HTML file.">
+<title>烽火守城｜樂 Sir 版</title>
+<meta name="description" content="樂 Sir 的繁體中文 3D 塔防：自動示範，隨時接管。改編自 Cinderwatch。">
 <meta id="vp" name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#020308">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Cinderwatch">
+<meta name="apple-mobile-web-app-title" content="烽火守城">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23090b11'/%3E%3Cpath d='M7 2h2v2h1v2h1v2h1v3h-1v2H9v1H7v-1H5v-2H4V8h1V6h1V4h1z' fill='%23ff8a3c'/%3E%3Cpath d='M7 7h2v2h1v2H9v1H7v-1H6V9h1z' fill='%23ffe2a0'/%3E%3C/svg%3E">
 <style>
@@ -21,13 +21,24 @@ canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-ac
 #load{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#e8b04a;font:600 20px/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;pointer-events:none}
 #load small{color:#a79e8a;font-weight:400;font-size:13px;letter-spacing:.02em}
 #safe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#edition{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 64px));max-height:80dvh;overflow:auto;background:#10131bf5;color:#eee2ce;border:1px solid #d6a75a;padding:24px;font:16px/1.8 'Noto Sans CJK TC','PingFang TC',sans-serif;z-index:5;box-shadow:0 20px 80px #000b;touch-action:pan-y}
+#edition h1{font-size:26px;line-height:1.3;color:#f6ca7d;margin:0 0 6px}#edition p{margin:8px 0}#edition button{font:inherit;cursor:pointer;background:#e8b04a;color:#17130a;border:0;padding:10px 20px;margin-top:12px;min-height:44px}#edition small{color:#bfb39e}#edition a{color:#f6ca7d}#help{position:fixed;bottom:70px;left:12px;z-index:4;background:#10131bd9;color:#e8b04a;border:1px solid #806640;padding:8px 12px;font:14px sans-serif;min-height:44px;cursor:pointer}@media(max-width:600px){#help{bottom:86px;font-size:12px;padding:6px 10px}}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <canvas id="hud"></canvas>
 <div id="safe"></div>
-<div id="load">Cinderwatch<br><small>Lighting the beacon</small></div>
+<div id="load">烽火守城｜樂 Sir 版<br><small>正在點亮烽火</small></div>
+<button id="help" type="button" aria-haspopup="dialog">樂 Sir 版 · 說明</button>
+<section id="edition" role="dialog" aria-modal="true" aria-labelledby="edition-title" hidden>
+<h1 id="edition-title">烽火守城</h1><small>樂 Sir 版 · CINDERWATCH HK</small>
+<p>先看自動指揮守城，再由你接管戰場。</p>
+<p>點選空地建塔，點選防禦塔升級或出售。<br>按 C 接管／交回自動，P 暫停，Tab 切換速度。<br>拖曳移動視角；滾輪或雙指縮放。</p>
+<p>四種防禦塔、五片土地，每五波迎戰首領。</p>
+<small>改編自 <a href="https://github.com/kevintngo/cinderwatch" target="_blank" rel="noopener">kevintngo / Cinderwatch</a>，原作及 Three.js 均採用 MIT 授權。主要介面繁體中文；部分怪物提示保留英文。</small><br>
+<button id="close-help" type="button">返回戰場</button>
+</section>
 <script>var THREE=(function(){/**
  * @license
  * Copyright 2010-2024 Three.js Authors
@@ -3774,7 +3785,7 @@ function buildWave(k, level) {
   return q;
 }
 function startWave() {
-  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (waveNumber() > G.best) { G.best = waveNumber(); try { localStorage.setItem('cinderwatch.best', '' + G.best); } catch (e) {} } G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
+  G.k = G.k % 5 + 1; G.queue = buildWave(G.k, G.level); if (waveNumber() > G.best) { G.best = waveNumber(); try { localStorage.setItem('cinderwatch-hk.best', '' + G.best); } catch (e) {} } G.waveT = 0; G.spawning = true; G.bossWave = G.k === 5; G.waveKills = 0; G.waveLeaks = 0; G.bossDown = false; G.trickle = 6; G.trickleN = 0;
   sfx(G.bossWave ? 'hornBoss' : 'horn', G.B.cave.x, G.B.cave.z, 1.1);
   UI.banner(G.bossWave ? 'Wave ' + waveNumber() + ' · ' + MON[bossType()].name : 'Wave ' + waveNumber(), G.bossWave ? 3.6 : 2.2, G.bossWave);
 }
@@ -3965,6 +3976,128 @@ function updatePhase(dt) {
   }
 }
 
+const HK_TEXT = {
+  "Cinderwatch": "烽火守城",
+  "AI commander": "自動指揮",
+  "You command": "你來指揮",
+  "Click here for the AI": "按此交回自動",
+  "Tap for the AI": "輕觸交回自動",
+  "Click a pad to take over": "點空地接管",
+  "Tap a pad to play": "輕觸空地接管",
+  "Archer tower": "弓箭塔",
+  "Archers": "弓箭",
+  "Bombard": "火炮",
+  "Storm spire": "雷電塔",
+  "Spire": "雷塔",
+  "Guard post": "守衛站",
+  "Guards": "守衛",
+  "Fast flaming arrows.": "快速發射火箭",
+  "Can hit flyers.": "可攻擊飛行敵人",
+  "Slow shells that burst.": "慢速範圍炮擊",
+  "Ground targets only.": "只攻擊地面敵人",
+  "Chain lightning that slows.": "連鎖閃電與減速",
+  "Footmen who block": "派兵阻擋敵人",
+  "and duel on the road.": "在道路上近戰",
+  "Ashen Pass": "灰燼山道",
+  "Frostfall": "霜雪荒原",
+  "Mirefen": "幽光沼澤",
+  "Emberscar": "熔岩裂谷",
+  "Duskmesa": "暮色沙丘",
+  "Build here": "在此建塔",
+  "Choose a tower": "選擇防禦塔",
+  "Tap again to build": "再按一下建造",
+  "Not enough gold yet": "金幣不足",
+  "Hover or press 1 to 4": "移到圖示或按 1–4",
+  "to see what each does.": "查看防禦塔功能",
+  "Tap one to see what it does,": "輕觸查看功能",
+  "then tap it again to build.": "再按一下建造",
+  "Paused": "已暫停",
+  "Resume (P)": "繼續（P）",
+  "Pause (P)": "暫停（P）",
+  "Speed (Tab)": "速度（Tab）",
+  "Tap for sound": "輕觸開啟聲音",
+  "Click for sound": "按此開啟聲音",
+  "Sound is off (M)": "聲音已關（M）",
+  "Sound is on (M)": "聲音已開（M）",
+  "Full screen": "全螢幕",
+  "Zoom in (+)": "放大（+）",
+  "Zoom out (-)": "縮小（−）",
+  "Follow the fight": "跟隨戰場",
+  "Sound": "聲音",
+  "The fire has died": "烽火熄滅",
+  "Boss defeated": "首領已擊敗",
+  "A new pass awaits": "前往下一戰場",
+  "Max level": "已達最高級",
+  "The commander plays until you take over.": "自動守城，隨時接管",
+  "The commander plays": "自動指揮守城",
+  "until you take over.": "隨時由你接管",
+  "Click a pad to build": "點空地建塔",
+  "Tap a pad to build": "輕觸空地建塔",
+  "Drag to look around": "拖曳查看戰場",
+  "Pinch or double-tap to zoom": "雙指或按兩下縮放",
+  "1-4 pick a tower": "1–4 選塔",
+  "Space calls the next wave": "空白鍵提早迎戰",
+  "Wheel zooms, drag moves the view": "滾輪縮放、拖曳移動",
+  "Skeleton knight": "骷髏騎士",
+  "Skeleton": "骷髏兵",
+  "Giant rat": "巨鼠",
+  "Slimelet": "小史萊姆",
+  "Slime": "史萊姆",
+  "Cave spider": "洞穴蜘蛛",
+  "Scarab": "聖甲蟲",
+  "Dire wolf": "恐狼",
+  "Sapper": "爆破兵",
+  "Wraith": "幽魂",
+  "Bog toad": "沼澤蟾蜍",
+  "War drummer": "戰鼓手",
+  "Gargoyle": "石像鬼",
+  "Necromancer": "亡靈法師",
+  "Mummy": "木乃伊",
+  "Brood mother": "育巢蛛母",
+  "Bone Giant": "骸骨巨人",
+  "Frost Jotun": "冰霜巨人",
+  "Brood Queen": "蛛后",
+  "Magma Colossus": "熔岩巨像",
+  "The Buried King": "埋葬之王",
+  "Ogre": "食人魔",
+  "Golem": "石魔",
+  "Troll": "巨魔",
+  "Ghoul": "食屍鬼",
+  "Wisp": "鬼火",
+  "Bat": "蝙蝠",
+  "Next wave in ": "下波倒數 ",
+  "Tap to call · +": "提早迎戰 · +",
+  "Call now · +": "立即迎戰 · +",
+  " on the road": " 隻來襲",
+  "Wave ": "第 ",
+  "Best run: wave ": "最佳波數：",
+  "Upgrade ": "升級 ",
+  "Confirm +": "確認 +",
+  "Sell +": "出售 +",
+  "Range ": "射程 ",
+  " · Damage ": " · 傷害 ",
+  "Next: range ": "下級射程 ",
+  " · damage ": " · 傷害 ",
+  "Next: ": "下級：",
+  " footmen · ": " 名守衛 · ",
+  " health": " 生命",
+  " kills": " 擊殺",
+  ": click a pad": "：點選空地",
+  "Boss: ": "首領：",
+  "New: ": "新敵人："
+};
+const HK_ENTRIES = Object.entries(HK_TEXT).sort((a, b) => b[0].length - a[0].length);
+const HK_PATTERN = new RegExp(HK_ENTRIES.map(([key]) => key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+const HK_CACHE = new Map();
+function hkText(value) {
+  const text = String(value);
+  if (HK_CACHE.has(text)) return HK_CACHE.get(text);
+  const result = text.replace(HK_PATTERN, match => HK_TEXT[match]);
+  if (HK_CACHE.size > 600) HK_CACHE.clear();
+  HK_CACHE.set(text, result);
+  return result;
+}
+
 const PX = (() => {
   const LINE = 9, CAP = 7, GAP = 1, CACHE_MAX = 500;
 
@@ -4095,7 +4228,8 @@ const PX = (() => {
   const UNKNOWN = parse(UNKNOWN_SRC);
 
   function measure(str) {
-    str = String(str);
+    str = hkText(str);
+    if (/[\u3000-\uffff]/.test(str)) return Array.from(str).reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 8 : (glyphs.get(ch) || UNKNOWN).w + GAP), 0);
     let w = 0, n = 0;
     for (const ch of str) { w += (glyphs.get(ch) || UNKNOWN).w + GAP; n++; }
     return n ? w - GAP : 0;
@@ -4147,10 +4281,23 @@ const PX = (() => {
   const NOOPT = {};
 
   function text(ctx, str, x, y, s, color, opts) {
-    str = String(str);
+    str = hkText(str);
     if (!str.length) return 0;
     s = Math.max(1, Math.round(s || 1));
     const op = opts || NOOPT;
+    if (/[　-￿]/.test(str)) {
+      const width = measure(str) * s;
+      const dx = op.align === 'c' ? x - width / 2 : op.align === 'r' ? x - width : x;
+      ctx.save();
+      ctx.font = `600 ${8 * s}px 'Noto Sans CJK TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif`;
+      ctx.textBaseline = 'top';
+      ctx.globalAlpha *= op.alpha === undefined ? 1 : op.alpha;
+      ctx.fillStyle = color || '#ffffff';
+      if (op.outline) { ctx.strokeStyle = op.outline; ctx.lineWidth = s; ctx.strokeText(str, dx, y, width); }
+      ctx.fillText(str, dx, y, width);
+      ctx.restore();
+      return width;
+    }
     const e = run(str, color || '#ffffff', op.shadow || '', op.outline || '');
     const wpx = e.w * s;
     let dx = x;
@@ -4501,7 +4648,7 @@ const UI = (() => {
     }, { passive: false });
     document.addEventListener('touchend', e => { audioGesture(); stop(e); if (!e.touches.length && U.ptrs.size) setTimeout(() => { if (U.ptrs.size) U.dropTouches(); }, 80); }, { passive: false });
     if (window.visualViewport) for (const ev of ['resize', 'scroll']) window.visualViewport.addEventListener(ev, fixPageZoom);
-    try { if (localStorage.getItem('cinderwatch.muted') === '1') AU.muted = true; G.best = +localStorage.getItem('cinderwatch.best') || 0; } catch (e) {}
+    try { if (localStorage.getItem('cinderwatch-hk.muted') === '1') AU.muted = true; G.best = +localStorage.getItem('cinderwatch-hk.best') || 0; } catch (e) {}
     window.addEventListener('keyup', e => { U.keys.delete(e.code); });
     window.addEventListener('blur', () => U.keys.clear());
     window.addEventListener('contextmenu', e => e.preventDefault());
@@ -4537,7 +4684,7 @@ const UI = (() => {
     const c = 'width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';
     m.setAttribute('content', c + ',shrink-to-fit=no'); setTimeout(() => { m.setAttribute('content', c); try { window.scrollTo(0, 0); } catch (e) {} resizeRenderer(); }, 40);
   }
-  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('cinderwatch.muted', b ? '1' : '0'); } catch (e) {} }
+  function setMute(b) { AU.setMuted(b); try { localStorage.setItem('cinderwatch-hk.muted', b ? '1' : '0'); } catch (e) {} }
   function fullscreenOK() { const d = document; return !!(d.fullscreenEnabled || d.webkitFullscreenEnabled) && !(window.navigator.standalone); }
   function isFull() { const d = document; return !!(d.fullscreenElement || d.webkitFullscreenElement); }
   function toggleFull() {
@@ -5617,6 +5764,22 @@ function boot() {
   if (HASH.ff) { const n = Math.round(+HASH.ff * 30); for (let i = 0; i < n; i++) step(1 / 30); CAM.sx = CAM.fx; CAM.sz = CAM.fz; R.fade = 1; }
   if (HASH.phase) setPhase(HASH.phase);
   if (HASH.cam) { const c = HASH.cam.split(',').map(Number); window.__cw.lock = c; }
+  const help = document.getElementById('help'), panel = document.getElementById('edition'), close = document.getElementById('close-help');
+  let wasPaused = false;
+  help.addEventListener('pointerdown', e => e.stopPropagation());
+  panel.addEventListener('pointerdown', e => e.stopPropagation());
+  help.addEventListener('click', () => { wasPaused = G.paused; G.paused = true; panel.hidden = false; close.focus(); });
+  const closeHelp = () => { panel.hidden = true; G.paused = wasPaused; help.focus(); };
+  close.addEventListener('click', closeHelp);
+  panel.addEventListener('keydown', e => {
+    e.stopPropagation();
+    if (e.key === 'Escape') closeHelp();
+    if (e.key === 'Tab') {
+      const items = panel.querySelectorAll('a, button');
+      if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === items[items.length - 1]) { e.preventDefault(); items[0].focus(); }
+    }
+  });
   const ld = document.getElementById('load'); if (ld) ld.remove();
   if (HASH.manual) return;
   _last = performance.now();
@@ -5624,7 +5787,7 @@ function boot() {
 }
 function start() {
   try { boot(); }
-  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = 'Cinderwatch could not start.<br><small>It needs a browser with WebGL 2 turned on.</small>'; throw e; }
+  catch (e) { const ld = document.getElementById('load'); if (ld) ld.innerHTML = '烽火守城未能啟動。<br><small>請使用支援 WebGL 2 的瀏覽器。</small>'; throw e; }
 }
 if (HASH.manual || HASH.ff) start(); else requestAnimationFrame(() => setTimeout(start, 0));
 
